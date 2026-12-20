@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Open-Perplexity — AI Answer Engine for Students</title>
+<meta name="description" content="Open-source AI answer engine for students. Ask questions, get clear answers, turn them into exam notes. Bring your own API key.">
+<meta name="theme-color" content="#0d9488">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🔍 Open-Perplexity</h1>
+  <p class="tagline">Ask questions. Get clear answers. Turn them into exam notes.</p>
+  <p class="sub">Free &amp; open-source · Bring your own API key · Hindi + English</p>
+</header>
+
+<main>
+  <section class="card" id="key-card">
+    <h2>1. Apni API key lagao</h2>
+    <p class="hint">Key sirf tumhare browser me rehti hai, kisi server par nahi jaati.
+    Provider auto-detect ho jayega — OpenRouter, OpenAI, Gemini ya Groq.</p>
+    <div class="row">
+      <input type="password" id="api-key" placeholder="API key paste karo…" autocomplete="off">
+      <button id="save-key">Save</button>
+    </div>
+    <p id="provider-status" class="status"></p>
+    <div class="row">
+      <label for="model">Model</label>
+      <input type="text" id="model" placeholder="Default model auto-set hoga">
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>2. Sawaal poochho</h2>
+    <div class="modes" role="tablist">
+      <button class="mode active" data-mode="answer">💬 Answer</button>
+      <button class="mode" data-mode="notes">📝 Exam Notes</button>
+      <button class="mode" data-mode="viva">🎤 Viva Q&amp;A</button>
+    </div>
+    <textarea id="question" rows="3" placeholder="Example: Semiconductor kya hota hai? / What is photosynthesis?"></textarea>
+    <button id="ask" class="primary">Ask →</button>
+    <p id="error" class="error"></p>
+  </section>
+
+  <section class="card" id="answer-card" hidden>
+    <h2>Jawab</h2>
+    <div id="answer"></div>
+    <div class="row">
+      <button id="download">⬇ Notes download (.md)</button>
+      <button id="copy">📋 Copy</button>
+    </div>
+  </section>
+
+  <section class="card" id="history-card" hidden>
+    <h2>Purane sawaal (offline saved)</h2>
+    <ul id="history"></ul>
+    <button id="clear-history">History saaf karo</button>
+  </section>
+</main>
+
+<footer>
+  <p>Open-Perplexity — ek student dwara banaya gaya independent open-source project.
+  Not affiliated with Perplexity AI. MIT License.</p>
+</footer>
+
+<script src="lib/provider.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
