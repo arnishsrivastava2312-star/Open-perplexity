@@ -1,0 +1,14 @@
+# Secrets — kabhi commit nahi
+.env
+.env.*
+*.key
+*.pem
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Node (sirf tests ke liye hai, dependencies nahi hain)
+node_modules/
