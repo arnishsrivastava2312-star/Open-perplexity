@@ -1,3 +1,5 @@
+Live demo: https://arnishsrivastava2312-star.github.io/Open-perplexity/
+
 <!-- readme-templates:project -->
 <p align="center">
 <picture>
